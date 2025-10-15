@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>変化するボタン</title>
+<style>
+  body {
+    text-align: center;
+    margin-top: 100px;
+    font-family: "Hiragino Maru Gothic ProN", sans-serif;
+  }
+  #text {
+    font-size: 30px;
+    color: #333;
+    transition: all 0.5s ease;
+  }
+  button {
+    padding: 10px 20px;
+    font-size: 18px;
+    border-radius: 8px;
+    border: none;
+    background-color: #007bff;
+    color: white;
+    cursor: pointer;
+  }
+  button:hover {
+    background-color: #0056b3;
+  }
+</style>
+</head>
+<body>
+
+<p id="text">こんにちは！</p>
+<button onclick="changeText()">変化！</button>
+
+<script>
+  const messages = ["こんにちは！", "元気ですか？", "いい天気ですね☀️", "また会いましょう！"];
+  let i = 0;
+
+  function changeText() {
+    i = (i + 1) % messages.length;
+    const text = document.getElementById("text");
+    text.textContent = messages[i];
+    text.style.color = `hsl(${Math.random() * 360}, 80%, 50%)`; // ランダムな色
+  }
+</script>
+
+</body>
+</html>
